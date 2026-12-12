@@ -1,337 +1,1759 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>يامال العز — الابتدائية الثالثة عشر بتبوك</title>
-<style>
-  :root {
-    --primary: #14532d;
-    --primary-light: #166534;
-    --accent: #b45309;
-    --bg: #f6f8f6;
-    --card: #ffffff;
-    --text: #111827;
-    --muted: #4b5563;
-    --border: #d1d5db;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-  }
-  header {
-    background: linear-gradient(135deg, var(--primary), var(--primary-light));
-    color: #fff;
-    padding: 16px;
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
-  }
-  .header-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    max-width: 960px;
-    margin: 0 auto 12px;
-  }
-  .header-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .brand-icon {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    background: rgba(255,255,255,0.16);
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-  }
-  .brand-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
-  .brand-title { font-size: 1.15rem; font-weight: 700; }
-  .brand-sub { font-size: 0.8rem; opacity: 0.9; }
-  .sync-pill {
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.18);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.3);
-    white-space: nowrap;
-  }
-  nav {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    max-width: 960px;
-    margin: 0 auto;
-    padding-bottom: 4px;
-  }
-  nav button {
-    background: rgba(255,255,255,0.14);
-    color: #fff;
-    border: 1px solid rgba(255,255,255,0.25);
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  nav button.active {
-    background: #fff;
-    color: var(--primary);
-    font-weight: 700;
-  }
-  main {
-    max-width: 960px;
-    margin: 20px auto;
-    padding: 0 14px 40px;
-  }
-  .section { display: none; }
-  .section.active { display: block; }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-  }
-  .hero {
-    background: linear-gradient(120deg, #ecfdf5, #fefce8);
-    border-color: #bbf7d0;
-  }
-  h1, h2, h3, h4 { color: var(--primary); margin-bottom: 8px; }
-  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
-  .btn {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 9px 16px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    display: inline-block;
-    margin-top: 8px;
-  }
-  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .btn.secondary { background: var(--accent); }
-  input, textarea, select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    margin: 6px 0 12px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    background: #fff;
-    color: var(--text);
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .item-box {
-    background: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    padding: 12px;
-  }
-  .empty {
-    text-align: center;
-    color: var(--muted);
-    padding: 20px;
-    border: 1px dashed var(--border);
-    border-radius: 10px;
-    margin-top: 10px;
-  }
-  .badge {
-    display: inline-block;
-    background: #dcfce7;
-    color: var(--primary);
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  .medal {
-    border: 3px solid var(--accent);
-    background: #fffbeb;
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
-    margin-top: 14px;
-  }
-  .feedback {
-    margin-top: 8px;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--primary);
-  }
-  .feedback.err { color: #b91c1c; }
-  footer {
-    text-align: center;
-    padding: 18px 12px 30px;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-  @media print {
-    header, nav, .no-print, .btn, form, .meta { display: none !important; }
-    body { background: #fff; }
-    .medal { display: block !important; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>يامال العز — الابتدائية الثالثة عشر بتبوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cairo:wght@700;800;900&family=Noto+Naskh+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       1. المتغيرات اللونية والتنسيقات العامة المستقلة بذاتها
+       ===================================================================== */
+    :root {
+      --bg-page: #fbf8f1;
+      --bg-card: #ffffff;
+      --bg-soft: #f3eee3;
+      --border-soft: #e4dcc8;
+      --emerald-950: #042e1b;
+      --emerald-900: #074428;
+      --emerald-800: #0a5c36;
+      --emerald-700: #117546;
+      --emerald-100: #e6f4ec;
+      --gold-600: #9b7626;
+      --gold-500: #c8a04a;
+      --gold-300: #e5c67b;
+      --gold-100: #faf2de;
+      --text-main: #15281e;
+      --text-muted: #586960;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-card: 0 8px 24px rgba(10, 92, 54, 0.06);
+      --shadow-lg: 0 14px 32px rgba(4, 46, 27, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(rgba(10, 92, 54, 0.06) 1px, transparent 1px),
+        radial-gradient(rgba(200, 160, 74, 0.08) 1px, var(--bg-page) 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      margin: 0;
+    }
+
+    .font-naskh {
+      font-family: 'Noto Naskh Arabic', 'Tajawal', serif;
+    }
+
+    .font-ruqaa {
+      font-family: 'Aref Ruqaa', 'Cairo', serif;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* قاعدة صارمة لمنع تضخم أي SVG أو أيقونة داخل الصفحة */
+    svg {
+      display: inline-block;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 24px;
+      }
+    }
+
+    /* =====================================================================
+       2. الشريط العلوي وشريط التنقل للجوال وسطح المكتب
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-800));
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold-500);
+      box-shadow: 0 4px 18px rgba(4, 46, 27, 0.16);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 62px;
+      padding-block: 8px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo-box {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      max-width: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      border-radius: 11px;
+      background-color: var(--emerald-950);
+      border: 1.5px solid var(--gold-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-icon {
+      width: 22px;
+      height: 22px;
+      max-width: 22px;
+      max-height: 22px;
+      color: var(--gold-300);
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .brand-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(229, 198, 123, 0.18);
+      border: 1px solid rgba(229, 198, 123, 0.45);
+      color: var(--gold-300);
+      white-space: nowrap;
+    }
+
+    .brand-school {
+      font-size: 11px;
+      color: var(--emerald-100);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn-header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--gold-500);
+      color: var(--emerald-950);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-header-cta:hover {
+      background-color: var(--gold-300);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon-sm {
+      width: 16px;
+      height: 16px;
+      max-width: 16px;
+      max-height: 16px;
+    }
+
+    .nav-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      padding-top: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .nav-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald-100);
+      background-color: rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .nav-tab.is-active {
+      background-color: #ffffff;
+      color: var(--emerald-900);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    /* =====================================================================
+       3. المحتوى والأقسام والبطاقات
+       ===================================================================== */
+    .main-content {
+      flex: 1;
+      padding-block: 22px 32px;
+    }
+
+    .section-view {
+      display: none;
+      animation: sectionFade 0.22s ease-out;
+    }
+
+    .section-view.is-visible {
+      display: block;
+    }
+
+    @keyframes sectionFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, var(--emerald-950), var(--emerald-900) 55%, var(--emerald-800));
+      color: #ffffff;
+      padding: 24px 20px;
+      border: 1.5px solid rgba(229, 198, 123, 0.55);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-banner {
+        padding: 32px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(229, 198, 123, 0.45);
+      color: var(--gold-300);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 36px;
+      }
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--gold-300);
+      margin-top: 4px;
+    }
+
+    .hero-desc {
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--emerald-100);
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 800;
+      background-color: var(--gold-500);
+      color: var(--emerald-950);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-300);
+      transform: translateY(-1px);
+    }
+
+    .btn-emerald {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 800;
+      background-color: var(--emerald-800);
+      color: #ffffff;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-900);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-ghost-light:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--border-soft);
+    }
+
+    .card-surface {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 640px) {
+      .card-surface {
+        padding: 26px;
+      }
+    }
+
+    .welcome-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--emerald-900), var(--gold-500), var(--emerald-800));
+    }
+
+    .welcome-eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-600);
+    }
+
+    .welcome-heading {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--emerald-900);
+      margin-top: 2px;
+    }
+
+    .welcome-text {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: #2b3d33;
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .staff-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .staff-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .staff-role {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-800);
+    }
+
+    .staff-name {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 900;
+      color: var(--emerald-950);
+      margin-top: 2px;
+    }
+
+    .school-strip {
+      text-align: center;
+      background-color: var(--emerald-100);
+      border: 1px solid #c3e2d1;
+      color: var(--emerald-900);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* شبكة الاختصارات في الصفحة الرئيسية */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .quick-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+    }
+
+    .quick-card {
+      text-align: right;
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald-700);
+    }
+
+    .quick-emoji {
+      font-size: 22px;
+      line-height: 1;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .quick-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+
+    .quick-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* =====================================================================
+       4. ترويسة الأقسام الداخلية، العدادات، والحالات الفارغة
+       ===================================================================== */
+    .sec-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--bg-soft);
+    }
+
+    @media (min-width: 768px) {
+      .sec-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .sec-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge-green {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--emerald-100);
+      color: var(--emerald-900);
+    }
+
+    .badge-gold {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--gold-100);
+      color: var(--gold-600);
+      border: 1px solid rgba(200, 160, 74, 0.35);
+    }
+
+    .sec-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--emerald-900);
+    }
+
+    @media (min-width: 640px) {
+      .sec-title {
+        font-size: 26px;
+      }
+    }
+
+    .sec-desc {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sec-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: var(--bg-soft);
+      color: var(--text-main);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-chip.is-active {
+      background-color: var(--emerald-900);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .empty-state {
+      background-color: var(--bg-page);
+      border: 2px dashed var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      font-size: 28px;
+      line-height: 1.2;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .empty-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--emerald-900);
+    }
+
+    .empty-text {
+      margin: 6px auto 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 460px;
+    }
+
+    /* =====================================================================
+       5. قسم شجرة العز (بأيقونة شجرة وجذع مضبوطي الأبعاد)
+       ===================================================================== */
+    .tree-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .tree-layout {
+        grid-template-columns: 1.65fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .tree-canvas-box {
+      background: linear-gradient(180deg, var(--emerald-100) 0%, var(--bg-page) 68%, var(--bg-soft) 100%);
+      border: 1.5px solid #c6e2d2;
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .tree-canopy-svg {
+      width: 56px;
+      height: 44px;
+      max-width: 56px;
+      max-height: 44px;
+      color: var(--emerald-800);
+      margin-bottom: 6px;
+    }
+
+    .leaves-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      min-height: 120px;
+      align-items: center;
+      padding: 8px 4px 12px;
+    }
+
+    .leaf-chip {
+      padding: 7px 12px;
+      border-radius: 16px 4px 16px 4px;
+      text-align: right;
+      max-width: 170px;
+      transition: transform 0.15s ease;
+    }
+
+    .leaf-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .leaf-chip-role {
+      font-size: 10px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .leaf-chip-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tree-trunk-svg {
+      width: 92px;
+      height: 46px;
+      max-width: 92px;
+      max-height: 46px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .tree-ground-tag {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: var(--emerald-900);
+      border: 1px solid var(--gold-300);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .leaf-detail-card {
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .leaf-quote {
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    /* =====================================================================
+       6. شبكات الرسائل والمعرض
+       ===================================================================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .msg-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .msg-body {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .msg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 12px;
+    }
+
+    .like-btn {
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 800;
+      background-color: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+    }
+
+    .like-btn.is-liked {
+      background-color: var(--emerald-900);
+      border-color: var(--emerald-900);
+      color: #ffffff;
+    }
+
+    .gal-card {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gal-thumb-box {
+      height: 130px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--emerald-900), var(--emerald-800));
+      color: #ffffff;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(229, 198, 123, 0.4);
+    }
+
+    .gal-img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      display: block;
+    }
+
+    /* =====================================================================
+       7. قسم المسابقة ووسام الاعتزاز
+       ===================================================================== */
+    .quiz-wrap {
+      max-width: 680px;
+      margin-inline: auto;
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-q {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .quiz-opt.is-selected {
+      background-color: var(--emerald-900);
+      border-color: var(--emerald-950);
+      color: #ffffff;
+    }
+
+    .quiz-letter {
+      width: 26px;
+      height: 26px;
+      min-width: 26px;
+      border-radius: 8px;
+      background-color: var(--bg-soft);
+      color: var(--emerald-900);
+      font-size: 12px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-opt.is-selected .quiz-letter {
+      background-color: var(--gold-500);
+      color: var(--emerald-950);
+    }
+
+    .quiz-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .cert-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+      }
+    }
+
+    .form-panel {
+      background-color: var(--bg-page);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-900);
+      margin-bottom: 4px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-soft);
+      background-color: #ffffff;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--emerald-800);
+    }
+
+    .cert-sheet {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, var(--emerald-950), var(--emerald-900) 50%, var(--emerald-800));
+      color: #ffffff;
+      padding: 24px 18px;
+      text-align: center;
+      border: 3px solid var(--gold-500);
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 640px) {
+      .cert-sheet {
+        padding: 34px 28px;
+      }
+    }
+
+    .cert-inner-frame {
+      position: relative;
+      z-index: 2;
+      border: 1.5px solid rgba(229, 198, 123, 0.45);
+      border-radius: 16px;
+      padding: 18px 14px;
+    }
+
+    .cert-medal-emoji {
+      font-size: 28px;
+      line-height: 1.2;
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    .cert-heading {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .cert-heading {
+        font-size: 32px;
+      }
+    }
+
+    .cert-recipient {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 22px 6px;
+      border-bottom: 2px solid var(--gold-300);
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--gold-300);
+      min-width: 180px;
+    }
+
+    @media (min-width: 640px) {
+      .cert-recipient {
+        font-size: 26px;
+      }
+    }
+
+    .cert-body {
+      margin: 12px auto 0;
+      max-width: 440px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .cert-sigs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(229, 198, 123, 0.35);
+    }
+
+    @media (min-width: 520px) {
+      .cert-sigs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cert-sig-box {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .cert-sig-role {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-300);
+    }
+
+    .cert-sig-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    /* =====================================================================
+       8. النوافذ المنبثقة والإشعار والتذييل
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(0, 0, 0, 0.58);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background-color: #ffffff;
+      border: 2px solid rgba(200, 160, 74, 0.55);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--bg-soft);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--emerald-900);
+    }
+
+    .modal-close {
+      padding: 4px 10px;
+      border-radius: 9px;
+      background-color: var(--bg-soft);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      max-width: 310px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background-color: var(--emerald-950);
+      color: #ffffff;
+      border: 1px solid var(--gold-300);
+      box-shadow: var(--shadow-lg);
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .toast-box.is-shown {
+      display: flex;
+    }
+
+    .site-footer {
+      background-color: var(--emerald-950);
+      color: var(--emerald-100);
+      border-top: 2px solid rgba(200, 160, 74, 0.5);
+      padding-block: 16px;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        text-align: right;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body * {
+        visibility: hidden;
+      }
+      #certificate-sheet, #certificate-sheet * {
+        visibility: visible;
+      }
+      #certificate-sheet {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: 100%;
+        max-width: 680px;
+        height: fit-content;
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="header-top">
-    <div class="header-brand">
-      <div class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M12 20V10M12 14c-4 0-6-2-6-6 4 0 6 2 6 6zm0-2c4 0 6-2 6-6-4 0-6 2-6 6z"/></svg>
-      </div>
-      <div>
-        <div class="brand-title">حملة يامال العز</div>
-        <div class="brand-sub">الابتدائية الثالثة عشر — إدارة التعليم بتبوك</div>
-      </div>
-    </div>
-    <span id="syncStatus" class="sync-pill">جارٍ الاتصال...</span>
+
+  <!-- إشعار منبثق -->
+  <div id="toast-box" class="toast-box no-print" role="status" aria-live="polite">
+    <span>✓</span>
+    <span id="toast-msg">تم التحديث</span>
   </div>
-  <nav id="tabs">
-    <button class="active" data-tab="home">الرئيسية</button>
-    <button data-tab="tree">شجرة العز</button>
-    <button data-tab="soldiers">من قلوبنا لجنودنا</button>
-    <button data-tab="gallery">معرض الإبداعات</button>
-    <button data-tab="quiz">المسابقة والوسام</button>
-  </nav>
-</header>
 
-<main>
-  <section id="home" class="section active">
-    <div class="card hero">
-      <span class="badge">الابتدائية الثالثة عشر • تبوك</span>
-      <h1>يامال العز.. نرددها، وجنودنا نحرسها</h1>
-      <p class="meta">منصة تفاعلية لاستقبال مشاركات طالباتنا ومنسوباتنا وأولياء الأمور بكل فخر واعتزاز.</p>
-      <p><strong>إشراف المعلمة:</strong> أ. زينة الشهري</p>
-      <p><strong>مديرة المدرسة:</strong> أ. جواهر الزميلي</p>
-      <button class="btn" type="button" onclick="openTab('tree')">ابدئي بإضافة ورقة في شجرة العز</button>
-    </div>
-  </section>
+  <!-- الشريط العلوي -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-logo-box" aria-hidden="true">
+            <!-- أيقونة غصن/نبات صغيرة مضبوطة الحجم -->
+            <svg class="brand-logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20V9" />
+              <path d="M12 13c-3.5 0-6-1.8-6.8-5 3.3 0 6 1.2 6.8 5z" />
+              <path d="M12 11c3.5 0 6-1.8 6.8-5-3.3 0-6 1.2-6.8 5z" />
+              <path d="M7 20h10" />
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-row">
+              <span class="brand-name font-heading">يامال العز</span>
+              <span class="brand-pill">مبادرة وطنية</span>
+            </div>
+            <div class="brand-school">الابتدائية الثالثة عشر • إدارة التعليم بتبوك</div>
+          </div>
+        </div>
 
-  <section id="tree" class="section">
-    <div class="card">
-      <h2>شجرة العز</h2>
-      <p class="meta">أضيفي اسمك وكلمة اعتزاز لتنمو شجرة العز بمشاركات طالبات الابتدائية الثالثة عشر.</p>
-      <form id="treeForm">
-        <label for="treeName">الاسم</label>
-        <input type="text" id="treeName" placeholder="اكتبي الاسم هنا" required>
-        <label for="treeNote">كلمة العز</label>
-        <textarea id="treeNote" rows="2" placeholder="اكتبي كلمة قصيرة عن العز والوطن" required></textarea>
-        <button class="btn" type="submit">إضافة إلى الشجرة</button>
-        <div id="treeFeedback" class="feedback"></div>
-      </form>
-      <div id="treeList" class="grid"></div>
-      <div id="treeEmpty" class="empty">لا توجد مشاركات بعد — بانتظار أولى مشاركات الطالبات.</div>
-    </div>
-  </section>
-
-  <section id="soldiers" class="section">
-    <div class="card">
-      <h2>من قلوبنا لجنودنا</h2>
-      <p class="meta">رسائل شكر وتقدير لحماة الوطن.</p>
-      <form id="soldierForm">
-        <label for="soldierSender">الاسم أو الصفة</label>
-        <input type="text" id="soldierSender" placeholder="مثال: طالبة / ولية أمر" required>
-        <label for="soldierMsg">الرسالة</label>
-        <textarea id="soldierMsg" rows="2" placeholder="اكتبي رسالة شكر ودعاء لجنودنا" required></textarea>
-        <button class="btn" type="submit">إرسال الرسالة</button>
-        <div id="soldierFeedback" class="feedback"></div>
-      </form>
-      <div id="soldierList" class="grid"></div>
-      <div id="soldierEmpty" class="empty">لا توجد رسائل بعد — أضيفي أول رسالة الآن.</div>
-    </div>
-  </section>
-
-  <section id="gallery" class="section">
-    <div class="card">
-      <h2>معرض الإبداعات الوطنية</h2>
-      <p class="meta">ساحة لتوثيق عبارات وأعمال الطالبات الوطنية.</p>
-      <form id="galleryForm">
-        <label for="galName">اسم المشاركة</label>
-        <input type="text" id="galName" placeholder="اكتبي الاسم" required>
-        <label for="galType">نوع المشاركة</label>
-        <select id="galType">
-          <option value="عبارة وطنية">عبارة وطنية</option>
-          <option value="خاطرة">خاطرة</option>
-          <option value="مشاركة فنية">مشاركة فنية</option>
-        </select>
-        <label for="galText">نص المشاركة</label>
-        <textarea id="galText" rows="2" placeholder="اكتبي مشاركتك الوطنية هنا" required></textarea>
-        <button class="btn" type="submit">إضافة للمعرض</button>
-        <div id="galleryFeedback" class="feedback"></div>
-      </form>
-      <div id="galleryList" class="grid"></div>
-      <div id="galleryEmpty" class="empty">لا توجد مشاركات في المعرض حالياً.</div>
-    </div>
-  </section>
-
-  <section id="quiz" class="section">
-    <div class="card">
-      <h2>مسابقة العز ووسام الاعتزاز</h2>
-      <p class="meta">أجيبي عن السؤال ثم اكتبي اسمك لاستخراج وسام الاعتزاز وتسجيل مشاركتك.</p>
-      <form id="quizForm">
-        <label for="quizAnswer">السؤال: ما الذي يرمز إليه شعار حملة «يامال العز»؟</label>
-        <select id="quizAnswer">
-          <option value="الاعتزاز بالوطن والوفاء لحماته">الاعتزاز بالوطن والوفاء لحماته</option>
-          <option value="مشاركة عامة">مشاركة عامة</option>
-        </select>
-        <label for="medalName">اسم الطالبة أو المشاركة للوسام</label>
-        <input type="text" id="medalName" placeholder="اكتبي الاسم ليظهر على الوسام" required>
-        <button class="btn" type="submit">إصدار وسام الاعتزاز</button>
-        <div id="quizFeedback" class="feedback"></div>
-      </form>
-
-      <div id="medalBox" class="medal" style="display:none;">
-        <span class="badge">وسام الاعتزاز</span>
-        <h3 id="medalRecipient"></h3>
-        <p>تقديراً لمشاركتكِ في حملة <strong>يامال العز</strong> — الابتدائية الثالثة عشر بتبوك</p>
-        <p class="meta">إشراف المعلمة: أ. زينة الشهري • مديرة المدرسة: أ. جواهر الزميلي</p>
-        <button class="btn secondary no-print" type="button" onclick="window.print()">طباعة الوسام</button>
+        <button type="button" onclick="openTreeModal()" class="btn-header-cta">
+          <span>🌿</span>
+          <span>شارك لتنمو ورقتك</span>
+        </button>
       </div>
 
-      <h3 style="margin-top:22px;">سجل المشاركات في المسابقة</h3>
-      <div id="quizList" class="grid"></div>
-      <div id="quizEmpty" class="empty">لا توجد مشاركات مسجلة في المسابقة بعد.</div>
+      <!-- شريط التنقل بين الأقسام الستة -->
+      <nav class="nav-strip" aria-label="أقسام المبادرة">
+        <button type="button" data-tab="home" onclick="switchTab('home')" class="nav-tab is-active">الرئيسية</button>
+        <button type="button" data-tab="tree" onclick="switchTab('tree')" class="nav-tab">شجرة العز</button>
+        <button type="button" data-tab="messages" onclick="switchTab('messages')" class="nav-tab">من قلوبنا لجنودنا</button>
+        <button type="button" data-tab="gallery" onclick="switchTab('gallery')" class="nav-tab">معرض الإبداعات الوطنية</button>
+        <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="nav-tab">مسابقة العز</button>
+        <button type="button" data-tab="certificate" onclick="switchTab('certificate')" class="nav-tab">وسام الاعتزاز</button>
+      </nav>
     </div>
-  </section>
-</main>
+  </header>
 
-<footer>
-  حملة يامال العز — الابتدائية الثالثة عشر (إدارة التعليم بتبوك) • أ. زينة الشهري & أ. جواهر الزميلي
-</footer>
+  <!-- المحتوى الرئيسي -->
+  <main class="main-content">
+    <div class="container">
 
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import {
-    getFirestore,
-    collection,
-    addDoc,
-    onSnapshot,
-    query,
-    orderBy,
-    serverTimestamp
-  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+      <!-- ==================== 1. الرئيسية ==================== -->
+      <section id="sec-home" class="section-view is-visible">
+        <div class="hero-grid">
+          <div class="hero-banner">
+            <div>
+              <div class="hero-badge">
+                <span>🇸🇦</span>
+                <span>الابتدائية الثالثة عشر — إدارة التعليم بتبوك</span>
+              </div>
+              <h1 class="hero-title font-naskh">
+                يامال العز.. نرددها،
+                <span>وجنودنا نحرسها</span>
+              </h1>
+              <p class="hero-desc font-naskh">
+                مساحة مدرسية تفاعلية تشارك فيها طالبات الابتدائية الثالثة عشر وأولياء الأمور ومنسوبات المدرسة بكلمات الفخر والامتنان لجنود وطننا البواسل حماة الحدود والديار.
+              </p>
+            </div>
 
-  // استبدلي بيانات الإعداد التالية ببيانات مشروع Firebase الخاص بك من لوحة Firebase Console
-  const firebaseConfig = {
+            <div class="hero-actions">
+              <button type="button" onclick="switchTab('tree')" class="btn-primary">
+                <span>🌳</span>
+                <span>شجرة العز</span>
+              </button>
+              <button type="button" onclick="switchTab('messages')" class="btn-ghost-light">
+                <span>💌</span>
+                <span>من قلوبنا لجنودنا</span>
+              </button>
+              <button type="button" onclick="switchTab('certificate')" class="btn-ghost-light">
+                <span>🏅</span>
+                <span>وسام الاعتزاز</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-surface welcome-card">
+            <div>
+              <span class="welcome-eyebrow">كلمة المبادرة</span>
+              <h2 class="welcome-heading">ترحيب ومشاركة</h2>
+              <p class="welcome-text font-naskh">
+                أهلاً بكم في مبادرة «يامال العز» في الابتدائية الثالثة عشر بتبوك؛ ندعو طالباتنا وأولياء الأمور والمنسوبات لإضافة أوراقهم ورسائلهم وإبداعاتهم الوطنية بكل فخر واعتزاز.
+              </p>
+            </div>
+
+            <div class="staff-grid">
+              <div class="staff-box">
+                <span class="staff-role">إشراف</span>
+                <strong class="staff-name">أ. زينة الشهري</strong>
+              </div>
+              <div class="staff-box">
+                <span class="staff-role">مديرة المدرسة</span>
+                <strong class="staff-name">أ. جواهر الزميلي</strong>
+              </div>
+            </div>
+
+            <div class="school-strip">
+              الابتدائية الثالثة عشر — إدارة التعليم بتبوك
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-grid">
+          <button type="button" onclick="switchTab('tree')" class="quick-card">
+            <span class="quick-emoji">🌳</span>
+            <h3 class="quick-title">شجرة العز</h3>
+            <p class="quick-sub">أضف ورقتك باسمك لتنمو الشجرة</p>
+          </button>
+          <button type="button" onclick="switchTab('messages')" class="quick-card">
+            <span class="quick-emoji">💚</span>
+            <h3 class="quick-title">من قلوبنا لجنودنا</h3>
+            <p class="quick-sub">حائط رسائل الشكر والدعاء</p>
+          </button>
+          <button type="button" onclick="switchTab('gallery')" class="quick-card">
+            <span class="quick-emoji">🎨</span>
+            <h3 class="quick-title">معرض الإبداعات الوطنية</h3>
+            <p class="quick-sub">صور وتصاميم وقصائد ومشاركات</p>
+          </button>
+          <button type="button" onclick="switchTab('quiz')" class="quick-card">
+            <span class="quick-emoji">🏆</span>
+            <h3 class="quick-title">مسابقة العز</h3>
+            <p class="quick-sub">أجيبي واحصلي على وسام الاعتزاز</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 2. شجرة العز ==================== -->
+      <section id="sec-tree" class="section-view">
+        <div class="card-surface">
+          <div class="sec-header">
+            <div>
+              <div class="sec-meta">
+                <span class="badge-green">الابتدائية الثالثة عشر بتبوك</span>
+                <span class="badge-gold"><span id="tree-count">0</span> أوراق</span>
+              </div>
+              <h2 class="sec-title">شجرة العز</h2>
+              <p class="sec-desc">تبدأ الشجرة جاهزة لاستقبال أولى أوراق العز من طالباتنا وأولياء الأمور والمنسوبات.</p>
+            </div>
+            <div class="sec-controls">
+              <button type="button" onclick="openTreeModal()" class="btn-primary">
+                <span>🌱</span>
+                <span>شارك لتنمو ورقتك</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tree-layout">
+            <div class="tree-canvas-box">
+              <!-- أيقونة شجرة صغيرة ومضبوطة الحجم -->
+              <svg class="tree-canopy-svg" width="56" height="44" viewBox="0 0 64 50" fill="currentColor" aria-hidden="true">
+                <circle cx="32" cy="18" r="14" />
+                <circle cx="20" cy="25" r="11" />
+                <circle cx="44" cy="25" r="11" />
+                <rect x="29" y="32" width="6" height="14" rx="2" fill="#6b4423" />
+              </svg>
+
+              <div id="tree-leaves-list" class="leaves-wrap"></div>
+
+              <!-- جذع صغير مضبوط -->
+              <svg class="tree-trunk-svg" width="92" height="46" viewBox="0 0 120 60" fill="none" aria-hidden="true">
+                <path d="M60 56 C60 36, 60 22, 60 8" stroke="#6b4423" stroke-width="10" stroke-linecap="round" />
+                <path d="M60 30 C44 20, 32 14, 22 6" stroke="#7d512b" stroke-width="5" stroke-linecap="round" />
+                <path d="M60 30 C76 20, 88 14, 98 6" stroke="#7d512b" stroke-width="5" stroke-linecap="round" />
+              </svg>
+              <div class="tree-ground-tag">الابتدائية الثالثة عشر بتبوك 🇸🇦</div>
+            </div>
+
+            <div id="tree-detail-panel" class="leaf-detail-card"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. من قلوبنا لجنودنا ==================== -->
+      <section id="sec-messages" class="section-view">
+        <div class="card-surface">
+          <div class="sec-header">
+            <div>
+              <div class="sec-meta">
+                <span class="badge-green">رسائل المجتمع المدرسي</span>
+                <span class="badge-gold"><span id="msg-count">0</span> رسائل</span>
+              </div>
+              <h2 class="sec-title">من قلوبنا لجنودنا</h2>
+              <p class="sec-desc">مساحة مفتوحة لرسائل الشكر والدعاء لجنود الوطن — بانتظار مشاركات الطالبات وأولياء الأمور والمنسوبات.</p>
+            </div>
+            <div class="sec-controls">
+              <button type="button" onclick="openMsgModal()" class="btn-primary">
+                <span>✍️</span>
+                <span>أضف رسالة</span>
+              </button>
+              <div class="filter-row">
+                <button type="button" data-mfilter="الكل" onclick="setMsgFilter('الكل')" class="filter-chip msg-chip is-active">الكل</button>
+                <button type="button" data-mfilter="الطالبات" onclick="setMsgFilter('الطالبات')" class="filter-chip msg-chip">الطالبات</button>
+                <button type="button" data-mfilter="أولياء الأمور" onclick="setMsgFilter('أولياء الأمور')" class="filter-chip msg-chip">أولياء الأمور</button>
+                <button type="button" data-mfilter="المنسوبات" onclick="setMsgFilter('المنسوبات')" class="filter-chip msg-chip">المنسوبات</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="messages-list" class="cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. معرض الإبداعات الوطنية ==================== -->
+      <section id="sec-gallery" class="section-view">
+        <div class="card-surface">
+          <div class="sec-header">
+            <div>
+              <div class="sec-meta">
+                <span class="badge-green">إبداعات وطنية</span>
+                <span class="badge-gold"><span id="gal-count">0</span> مشاركات</span>
+              </div>
+              <h2 class="sec-title">معرض الإبداعات الوطنية</h2>
+              <p class="sec-desc">ركن مخصص لتصاميم ورسومات وقصائد ومشاركات الطالبات والمنسوبات — يبدأ فارغاً لاستقبال المشاركات.</p>
+            </div>
+            <div class="sec-controls">
+              <button type="button" onclick="openGalModal()" class="btn-primary">
+                <span>🎨</span>
+                <span>أضف مشاركة</span>
+              </button>
+              <div class="filter-row">
+                <button type="button" data-gfilter="الكل" onclick="setGalFilter('الكل')" class="filter-chip gal-chip is-active">الكل</button>
+                <button type="button" data-gfilter="صور وتصاميم" onclick="setGalFilter('صور وتصاميم')" class="filter-chip gal-chip">صور وتصاميم</button>
+                <button type="button" data-gfilter="قصائد" onclick="setGalFilter('قصائد')" class="filter-chip gal-chip">قصائد</button>
+                <button type="button" data-gfilter="مشاركات صوتية" onclick="setGalFilter('مشاركات صوتية')" class="filter-chip gal-chip">مشاركات صوتية</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="gallery-list" class="cards-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. مسابقة العز ==================== -->
+      <section id="sec-quiz" class="section-view">
+        <div class="card-surface">
+          <div class="sec-header">
+            <div>
+              <div class="sec-meta">
+                <span class="badge-gold">مسابقة وطنية تفاعلية</span>
+              </div>
+              <h2 class="sec-title">مسابقة العز</h2>
+              <p class="sec-desc">أجيبي عن الأسئلة الوطنية الثلاثة ثم انتقلي لإصدار وسام الاعتزاز باسمك.</p>
+            </div>
+          </div>
+
+          <div id="quiz-container" class="quiz-wrap"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. وسام الاعتزاز ==================== -->
+      <section id="sec-certificate" class="section-view">
+        <div class="card-surface">
+          <div class="sec-header no-print">
+            <div>
+              <div class="sec-meta">
+                <span class="badge-gold">وسام التقدير الوطني</span>
+              </div>
+              <h2 class="sec-title">وسام الاعتزاز</h2>
+              <p class="sec-desc">اكتبي اسمك في الخانة المخصصة لمعاينة وسام الاعتزاز الموقّع باسم (أ. زينة الشهري) ومديرة المدرسة (أ. جواهر الزميلي).</p>
+            </div>
+          </div>
+
+          <div class="cert-grid">
+            <div class="form-panel no-print">
+              <div>
+                <label for="cert-student-name" class="field-label">اسم الطالبة / المشاركة</label>
+                <input id="cert-student-name" type="text" placeholder="اكتبي اسمك هنا..." oninput="renderCertificate()" class="field-input" />
+              </div>
+
+              <div>
+                <label for="cert-student-group" class="field-label">الصف أو الصفة (اختياري)</label>
+                <input id="cert-student-group" type="text" placeholder="مثال: طالبة / ولي أمر / منسوبة" oninput="renderCertificate()" class="field-input" />
+              </div>
+
+              <div>
+                <label for="cert-custom-note" class="field-label">عبارة التقدير</label>
+                <textarea id="cert-custom-note" rows="3" oninput="renderCertificate()" class="field-textarea font-naskh">تقديراً لمشاركتها الفاعلة في مبادرة «يامال العز» وتعبيرها الصادق عن حب الوطن والاعتزاز بجنودنا البواسل.</textarea>
+              </div>
+
+              <div class="hero-actions" style="border-top:none; padding-top:4px;">
+                <button type="button" onclick="window.print()" class="btn-emerald" style="flex:1;">
+                  <span>🖨️</span>
+                  <span>طباعة / حفظ PDF</span>
+                </button>
+                <button type="button" onclick="exportCertificatePng()" class="btn-primary" style="flex:1;">
+                  <span>🖼️</span>
+                  <span>حفظ كصورة</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="certificate-sheet" class="cert-sheet">
+              <div class="cert-inner-frame">
+                <div class="hero-badge" style="margin-bottom:8px;">
+                  <span>🇸🇦</span>
+                  <span>الابتدائية الثالثة عشر — إدارة التعليم بتبوك</span>
+                </div>
+
+                <span class="cert-medal-emoji">🏅</span>
+
+                <div class="welcome-eyebrow" style="color:var(--gold-300);">مبادرة يامال العز</div>
+                <h3 class="cert-heading font-naskh">وسام الاعتزاز</h3>
+
+                <p class="cert-body" style="margin-top:8px;">تُمنح هذه الشهادة بكل فخر واعتزاز إلى</p>
+
+                <div id="cert-preview-name" class="cert-recipient font-ruqaa">اسم الطالبة</div>
+                <div id="cert-preview-group" style="font-size:12px; font-weight:700; color:var(--emerald-100); margin-top:4px;">
+                  الابتدائية الثالثة عشر — إدارة التعليم بتبوك
+                </div>
+
+                <p id="cert-preview-note" class="cert-body font-naskh">
+                  تقديراً لمشاركتها الفاعلة في مبادرة «يامال العز» وتعبيرها الصادق عن حب الوطن والاعتزاز بجنودنا البواسل.
+                </p>
+
+                <div class="cert-sigs">
+                  <div class="cert-sig-box">
+                    <span class="cert-sig-role">إشراف</span>
+                    <strong class="cert-sig-name">أ. زينة الشهري</strong>
+                  </div>
+                  <div class="cert-sig-box">
+                    <span class="cert-sig-role">مديرة المدرسة</span>
+                    <strong class="cert-sig-name">أ. جواهر الزميلي</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <div>الابتدائية الثالثة عشر — إدارة التعليم بتبوك</div>
+      <div>إشراف: أ. زينة الشهري | مديرة المدرسة: أ. جواهر الزميلي</div>
+    </div>
+  </footer>
+
+  <!-- ==================== نافذة إضافة ورقة في شجرة العز ==================== -->
+  <div id="modal-tree" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-tree-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-tree-title" class="modal-title">🌱 شارك لتنمو ورقتك</h3>
+        <button type="button" onclick="closeModal('modal-tree')" class="modal-close">إغلاق ✕</button>
+      </div>
+      <form onsubmit="submitTreeLeaf(event)">
+        <div style="margin-bottom:10px;">
+          <label for="in-leaf-name" class="field-label">الاسم</label>
+          <input id="in-leaf-name" type="text" required placeholder="اكتب الاسم هنا..." class="field-input" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="in-leaf-role" class="field-label">الفئة</label>
+          <select id="in-leaf-role" class="field-select">
+            <option value="طالبة">طالبة</option>
+            <option value="ولي أمر">ولي أمر</option>
+            <option value="منسوبة">منسوبة</option>
+          </select>
+        </div>
+        <div>
+          <label for="in-leaf-note" class="field-label">كلمة اعتزاز ودعاء</label>
+          <textarea id="in-leaf-note" rows="3" required maxlength="180" placeholder="اكتب كلمة فخر للوطن وجنوده..." class="field-textarea"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" onclick="closeModal('modal-tree')" class="btn-outline">إلغاء</button>
+          <button type="submit" class="btn-emerald">تثبيت الورقة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إضافة رسالة ==================== -->
+  <div id="modal-msg" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-msg-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-msg-title" class="modal-title">✍️ رسالة من قلوبنا لجنودنا</h3>
+        <button type="button" onclick="closeModal('modal-msg')" class="modal-close">إغلاق ✕</button>
+      </div>
+      <form onsubmit="submitMessage(event)">
+        <div style="margin-bottom:10px;">
+          <label for="in-msg-name" class="field-label">الاسم</label>
+          <input id="in-msg-name" type="text" required placeholder="اكتب الاسم هنا..." class="field-input" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label for="in-msg-role" class="field-label">الفئة</label>
+          <select id="in-msg-role" class="field-select">
+            <option value="الطالبات">الطالبات</option>
+            <option value="أولياء الأمور">أولياء الأمور</option>
+            <option value="المنسوبات">المنسوبات</option>
+          </select>
+        </div>
+        <div>
+          <label for="in-msg-body" class="field-label">نص الرسالة</label>
+          <textarea id="in-msg-body" rows="3" required placeholder="اكتب رسالة شكر ودعاء لحماة الوطن..." class="field-textarea"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" onclick="closeModal('modal-msg')" class="btn-outline">إلغاء</button>
+          <button type="submit" class="btn-emerald">نشر الرسالة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إضافة إبداع وطني ==================== -->
+  <div id="modal-gal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-gal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-gal-title" class="modal-title">🎨 إضافة مشاركة للمعرض</h3>
+        <button type="button" onclick="closeModal('modal-gal')" class="modal-close">إغلاق ✕</button>
+      </div>
+      <form onsubmit="submitGalleryItem(event)">
+        <div style="margin-bottom:10px;">
+          <label for="in-gal-name" class="field-label">اسم المشارك / المشاركة</label>
+          <input id="in-gal-name" type="text" required placeholder="اكتب الاسم هنا..." class="field-input" />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+          <div>
+            <label for="in-gal-cat" class="field-label">نوع المشاركة</label>
+            <select id="in-gal-cat" onchange="syncGalleryFileInput()" class="field-select">
+              <option value="صور وتصاميم">صور وتصاميم</option>
+              <option value="قصائد">قصائد</option>
+              <option value="مشاركات صوتية">مشاركات صوتية</option>
+            </select>
+          </div>
+          <div>
+            <label for="in-gal-title" class="field-label">عنوان المشاركة</label>
+            <input id="in-gal-title" type="text" required placeholder="عنوان العمل" class="field-input" />
+          </div>
+        </div>
+        <div id="gal-file-group" style="margin-bottom:10px;">
+          <label for="in-gal-file" class="field-label">صورة أو تصميم (اختياري)</label>
+          <input id="in-gal-file" type="file" accept="image/*" class="field-input" style="padding:7px;" />
+        </div>
+        <div>
+          <label for="in-gal-desc" class="field-label">الوصف أو نص القصيدة</label>
+          <textarea id="in-gal-desc" rows="3" required placeholder="اكتب تفاصيل المشاركة الوطنية..." class="field-textarea"></textarea>
+        </div>
+        <div class="modal-foot">
+          <button type="button" onclick="closeModal('modal-gal')" class="btn-outline">إلغاء</button>
+          <button type="submit" class="btn-emerald">حفظ المشاركة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       إدارة الحالة (تبدأ فارغة تماماً بدون أي أسماء طالبات أو مشاركات مسبقة)
+       ===================================================================== */
+    let leaves = [], messages = [], gallery = [];
+    let selectedLeafId = null, msgFilter = 'الكل', galFilter = 'الكل';
+    let db, sdk;
+    const localLikes = new Set();
+    const firebaseConfig = {
     apiKey: "AIzaSyDSTXBNyu40Jc64Dyqoqp6GDNR-rAI25Lc",
     authDomain: "yamal-alizz-105fa.firebaseapp.com",
     projectId: "yamal-alizz-105fa",
@@ -339,131 +1761,578 @@
     messagingSenderId: "455549703860",
     appId: "1:455549703860:web:9955a1650d66cba79969e1"
   };
-
-  const tabs = document.querySelectorAll('#tabs button');
-  const sections = document.querySelectorAll('.section');
-  window.openTab = function(id) {
-    tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
-    sections.forEach(s => s.classList.toggle('active', s.id === id));
-  };
-  tabs.forEach(btn => btn.addEventListener('click', () => window.openTab(btn.dataset.tab)));
-
-  const syncEl = document.getElementById('syncStatus');
-  const isConfigured = !Object.values(firebaseConfig).some(v => !v || String(v).startsWith("ضع_هنا_"));
-
-  function escapeHtml(str) {
-    return String(str || '').replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  }
-
-  function renderList(listId, emptyId, items, formatter) {
-    const listEl = document.getElementById(listId);
-    const emptyEl = document.getElementById(emptyId);
-    listEl.innerHTML = items.map(formatter).join('');
-    emptyEl.style.display = items.length ? 'none' : 'block';
-  }
-
-  function setFeedback(id, msg, isErr = false) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.toggle('err', isErr);
-  }
-
-  if (!isConfigured) {
-    syncEl.textContent = "بانتظار ربط Firebase";
-    document.querySelectorAll("form").forEach(form => { form.addEventListener("submit", e => e.preventDefault()); form.querySelector("button[type=submit]").disabled = true; });
-    const errMsg = "يلزم تعبئة بيانات مشروع Firebase داخل الكود (firebaseConfig) لتظهر المشاركات على جميع الأجهزة.";
-    ['treeFeedback', 'soldierFeedback', 'galleryFeedback', 'quizFeedback'].forEach(id => setFeedback(id, errMsg, true));
-  } else {
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    syncEl.textContent = "جارٍ التحقق من الاتصال...";
-    const connected = new Set();
-
-    function subscribeSection(colName, listId, emptyId, formatter) {
-      const q = query(collection(db, colName), orderBy('createdAt', 'desc'));
-      onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
-        if (!snapshot.metadata.fromCache) { connected.add(colName); if (connected.size === 4) syncEl.textContent = "متصل ومباشر"; }
-        const docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderList(listId, emptyId, docs, formatter);
-      }, () => {
-        connected.delete(colName);
-        syncEl.textContent = "تحقق من الصلاحيات";
-      });
+    const ready = (async () => {
+      const appSdk = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+      sdk = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+      db = sdk.getFirestore(appSdk.initializeApp(firebaseConfig));
+    })();
+    ready.catch(() => notify('تعذر الاتصال بقاعدة المشاركات'));
+    function numericId(id) {
+      let n = 0; for (const c of id) n = (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0;
+      return n;
     }
-
-    subscribeSection('yamal_tree', 'treeList', 'treeEmpty', x =>
-      `<div class="item-box"><span class="badge">ورقة عز</span><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.note)}</p></div>`
-    );
-
-    subscribeSection('yamal_soldiers', 'soldierList', 'soldierEmpty', x =>
-      `<div class="item-box"><span class="badge">${escapeHtml(x.sender)}</span><p>${escapeHtml(x.msg)}</p></div>`
-    );
-
-    subscribeSection('yamal_gallery', 'galleryList', 'galleryEmpty', x =>
-      `<div class="item-box"><span class="badge">${escapeHtml(x.type)}</span><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.text)}</p></div>`
-    );
-
-    subscribeSection('yamal_quiz', 'quizList', 'quizEmpty', x =>
-      `<div class="item-box"><span class="badge">وسام الاعتزاز</span><h4>${escapeHtml(x.name)}</h4><p>الإجابة: ${escapeHtml(x.answer)}</p></div>`
-    );
-
-    async function saveEntry(colName, payload, formEl, feedbackId, successText) {
-      const btn = formEl.querySelector('button[type="submit"]');
+    function watch(col, apply) {
+      ready.then(() => sdk.onSnapshot(sdk.collection(db, col), snap => {
+        const rows = snap.docs.map(d => ({...d.data(), id: numericId(d.id), docId: d.id}));
+        rows.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        apply(rows);
+      }, err => { console.error(err); notify('تعذر قراءة المشاركات: ' + err.code); })).catch(console.error);
+    }
+    async function saveShared(col, data, form) {
+      const btn = form.querySelector('button[type=submit]');
       if (btn) btn.disabled = true;
-      setFeedback(feedbackId, "جارٍ الحفظ ومشاركة النتيجة...");
       try {
-        await addDoc(collection(db, colName), {
-          ...payload,
-          createdAt: serverTimestamp()
-        });
-        formEl.reset();
-        setFeedback(feedbackId, successText, false);
+        await ready;
+        await sdk.addDoc(sdk.collection(db, col), {...data, createdAt: sdk.serverTimestamp()});
         return true;
-      } catch (err) {
-        setFeedback(feedbackId, "تعذر الحفظ؛ تحققي من إعدادات قاعدة بيانات Firestore.", true);
-      } finally {
-        if (btn) btn.disabled = false;
+      } catch(err) {
+        console.error(err); notify('تعذر حفظ المشاركة: ' + (err.code || 'خطأ الاتصال')); return false;
+      } finally { if (btn) btn.disabled = false; }
+    }
+    function withLikes(x) { const liked = localLikes.has(x.docId); return {...x, liked, likes: liked ? 1 : 0}; }
+
+    function esc(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function notify(message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = message;
+      box.classList.add('is-shown');
+      clearTimeout(window.__notifyTimer);
+      window.__notifyTimer = setTimeout(() => box.classList.remove('is-shown'), 2400);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.section-view').forEach(sec => {
+        sec.classList.toggle('is-visible', sec.id === 'sec-' + tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('is-open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('is-open');
+    }
+
+    function openTreeModal() { openModal('modal-tree'); }
+    function openMsgModal() { openModal('modal-msg'); }
+    function openGalModal() {
+      syncGalleryFileInput();
+      openModal('modal-gal');
+    }
+
+    /* ==================== شجرة العز ==================== */
+    async function submitTreeLeaf(e) {
+      e.preventDefault();
+      const name = document.getElementById('in-leaf-name').value.trim();
+      const role = document.getElementById('in-leaf-role').value;
+      const note = document.getElementById('in-leaf-note').value.trim();
+      if (!name || !note) return;
+
+      if (!(await saveShared('yamal_tree', {name, role, note}, e.target))) return;
+
+      document.getElementById('in-leaf-name').value = '';
+      document.getElementById('in-leaf-note').value = '';
+      closeModal('modal-tree');
+      switchTab('tree');
+      renderTree();
+      notify('تمت إضافة الورقة إلى شجرة العز 🌿');
+    }
+
+    function pickLeaf(id) {
+      selectedLeafId = id;
+      renderTree();
+    }
+
+    function renderTree() {
+      document.getElementById('tree-count').textContent = leaves.length;
+      const listEl = document.getElementById('tree-leaves-list');
+      const detailEl = document.getElementById('tree-detail-panel');
+
+      if (!leaves.length) {
+        listEl.innerHTML = `
+          <div class="empty-state" style="background:#ffffff;">
+            <span class="empty-icon">🌱</span>
+            <div class="empty-title">شجرة العز بانتظار أولى الأوراق</div>
+            <p class="empty-text">لا توجد مشاركات مسبقة حالياً. اضغط على «شارك لتنمو ورقتك» لإضافة اسمك وكلمتك.</p>
+            <button type="button" onclick="openTreeModal()" class="btn-emerald">إضافة أول ورقة</button>
+          </div>
+        `;
+        detailEl.innerHTML = `
+          <div style="text-align:center; padding:12px 6px;">
+            <span class="empty-icon">🍃</span>
+            <h3 class="quick-title">تفاصيل الورقة</h3>
+            <p class="quick-sub">عند إضافة الأوراق والنقر على أي ورقة ستظهر هنا كلمتها وفئتها.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = leaves.map(item => {
+        const active = item.id === selectedLeafId;
+        const bg = active
+          ? 'background:var(--emerald-950); color:#ffffff; border:2px solid var(--gold-300);'
+          : item.role === 'ولي أمر'
+          ? 'background:var(--gold-100); color:var(--emerald-950); border:1px solid rgba(200,160,74,0.6);'
+          : 'background:var(--emerald-800); color:#ffffff; border:1px solid var(--emerald-700);';
+
+        return `
+          <button type="button" onclick="pickLeaf(${item.id})" class="leaf-chip" style="${bg}">
+            <div class="leaf-chip-role">🍃 ${esc(item.role)}</div>
+            <div class="leaf-chip-name">${esc(item.name)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeItem = leaves.find(x => x.id === selectedLeafId) || leaves[0];
+      detailEl.innerHTML = `
+        <div>
+          <span class="badge-green">${esc(activeItem.role)}</span>
+          <h3 class="quick-title" style="font-size:17px; margin-top:6px;">${esc(activeItem.name)}</h3>
+        </div>
+        <div class="leaf-quote font-naskh">«${esc(activeItem.note)}»</div>
+        <button type="button" onclick="openTreeModal()" class="btn-emerald">+ إضافة ورقة جديدة</button>
+      `;
+    }
+
+    /* ==================== من قلوبنا لجنودنا ==================== */
+    function setMsgFilter(cat) {
+      msgFilter = cat;
+      document.querySelectorAll('.msg-chip').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.mfilter === cat);
+      });
+      renderMessages();
+    }
+
+    async function submitMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('in-msg-name').value.trim();
+      const role = document.getElementById('in-msg-role').value;
+      const body = document.getElementById('in-msg-body').value.trim();
+      if (!name || !body) return;
+
+      if (!(await saveShared('yamal_soldiers', {name, role, body, sender:name, msg:body}, e.target))) return;
+
+      document.getElementById('in-msg-name').value = '';
+      document.getElementById('in-msg-body').value = '';
+      closeModal('modal-msg');
+      setMsgFilter('الكل');
+      notify('تم نشر الرسالة بنجاح 💚');
+    }
+
+    function toggleMsgLike(id) {
+      const m = messages.find(x => x.id === id);
+      if (!m) return;
+      m.liked = !m.liked;
+      m.likes += m.liked ? 1 : -1;
+      if (m.liked) localLikes.add(m.docId); else localLikes.delete(m.docId);
+      renderMessages();
+    }
+
+    function renderMessages() {
+      document.getElementById('msg-count').textContent = messages.length;
+      const list = msgFilter === 'الكل' ? messages : messages.filter(m => m.role === msgFilter);
+      const container = document.getElementById('messages-list');
+
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1 / -1;">
+            <span class="empty-icon">💌</span>
+            <div class="empty-title">لا توجد رسائل بعد في هذا القسم</div>
+            <p class="empty-text">الساحة جاهزة لاستقبال رسائل الطالبات وأولياء الأمور والمنسوبات لجنود الوطن.</p>
+            <button type="button" onclick="openMsgModal()" class="btn-emerald">أضف أول رسالة</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(m => `
+        <article class="msg-card">
+          <div>
+            <span class="badge-green">${esc(m.role)}</span>
+            <p class="msg-body font-naskh">${esc(m.body)}</p>
+          </div>
+          <div class="msg-foot">
+            <strong style="color:var(--emerald-950);">${esc(m.name)}</strong>
+            <button type="button" onclick="toggleMsgLike(${m.id})" class="like-btn ${m.liked ? 'is-liked' : ''}">
+              ${m.liked ? '💚' : '🤍'} ${m.likes}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ==================== معرض الإبداعات الوطنية ==================== */
+    function syncGalleryFileInput() {
+      const cat = document.getElementById('in-gal-cat').value;
+      document.getElementById('gal-file-group').style.display = cat === 'صور وتصاميم' ? 'block' : 'none';
+    }
+
+    function setGalFilter(cat) {
+      galFilter = cat;
+      document.querySelectorAll('.gal-chip').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.gfilter === cat);
+      });
+      renderGallery();
+    }
+
+    function submitGalleryItem(e) {
+      e.preventDefault();
+      const name = document.getElementById('in-gal-name').value.trim();
+      const cat = document.getElementById('in-gal-cat').value;
+      const title = document.getElementById('in-gal-title').value.trim();
+      const desc = document.getElementById('in-gal-desc').value.trim();
+      const fileInput = document.getElementById('in-gal-file');
+      if (!name || !title || !desc) return;
+
+      const finishSave = async (imgSrc) => {
+        if (!(await saveShared('yamal_gallery', {name, cat, title, desc, imgSrc: imgSrc || ''}, e.target))) return;
+
+        document.getElementById('in-gal-name').value = '';
+        document.getElementById('in-gal-title').value = '';
+        document.getElementById('in-gal-desc').value = '';
+        fileInput.value = '';
+        closeModal('modal-gal');
+        setGalFilter('الكل');
+        notify('تمت إضافة المشاركة إلى المعرض 🎨');
+      };
+
+      if (cat === 'صور وتصاميم' && fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+        reader.onerror = () => notify('تعذر قراءة الصورة');
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => notify('تعذر فتح الصورة');
+          img.onload = () => {
+            const scale = Math.min(1, 1100 / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width*scale)); canvas.height = Math.max(1, Math.round(img.height*scale));
+            canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+            const data = canvas.toDataURL('image/jpeg',0.75);
+            if (data.length > 850000) { notify('الصورة كبيرة، اختاري صورة أصغر'); return; }
+            finishSave(data);
+          }; img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        finishSave('');
       }
     }
 
-    document.getElementById('treeForm').addEventListener('submit', e => {
-      e.preventDefault();
-      saveEntry('yamal_tree', {
-        name: document.getElementById('treeName').value.trim(),
-        note: document.getElementById('treeNote').value.trim()
-      }, e.target, 'treeFeedback', "تمت إضافة الورقة إلى شجرة العز وستظهر لجميع الأجهزة.");
-    });
+    function toggleGalLike(id) {
+      const g = gallery.find(x => x.id === id);
+      if (!g) return;
+      g.liked = !g.liked;
+      g.likes += g.liked ? 1 : -1;
+      if (g.liked) localLikes.add(g.docId); else localLikes.delete(g.docId);
+      renderGallery();
+    }
 
-    document.getElementById('soldierForm').addEventListener('submit', e => {
-      e.preventDefault();
-      saveEntry('yamal_soldiers', {
-        sender: document.getElementById('soldierSender').value.trim(),
-        msg: document.getElementById('soldierMsg').value.trim()
-      }, e.target, 'soldierFeedback', "تم إرسال رسالتك إلى ركن جنودنا بنجاح.");
-    });
+    function renderGallery() {
+      document.getElementById('gal-count').textContent = gallery.length;
+      const list = galFilter === 'الكل' ? gallery : gallery.filter(g => g.cat === galFilter);
+      const container = document.getElementById('gallery-list');
 
-    document.getElementById('galleryForm').addEventListener('submit', e => {
-      e.preventDefault();
-      saveEntry('yamal_gallery', {
-        name: document.getElementById('galName').value.trim(),
-        type: document.getElementById('galType').value,
-        text: document.getElementById('galText').value.trim()
-      }, e.target, 'galleryFeedback', "تمت إضافة المشاركة إلى معرض الإبداعات الوطنية.");
-    });
-
-    document.getElementById('quizForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const name = document.getElementById('medalName').value.trim();
-      const answer = document.getElementById('quizAnswer').value;
-      if (await saveEntry('yamal_quiz', { name, answer }, e.target, 'quizFeedback', "تم إصدار وسام الاعتزاز وتسجيل المشاركة.")) {
-        document.getElementById('medalRecipient').textContent = name;
-        document.getElementById('medalBox').style.display = 'block';
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-state" style="grid-column:1 / -1;">
+            <span class="empty-icon">🎨</span>
+            <div class="empty-title">معرض الإبداعات بانتظار المشاركات</div>
+            <p class="empty-text">يمكن إضافة الصور والتصاميم والقصائد والمشاركات الصوتية هنا بكل سهولة.</p>
+            <button type="button" onclick="openGalModal()" class="btn-emerald">أضف مشاركة جديدة</button>
+          </div>
+        `;
+        return;
       }
+
+      container.innerHTML = list.map(item => `
+        <article class="gal-card">
+          <div>
+            ${
+              /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(item.imgSrc || '')
+                ? `<img src="${esc(item.imgSrc)}" alt="${esc(item.title)}" class="gal-img" />`
+                : `<div class="gal-thumb-box">
+                    <span class="welcome-eyebrow" style="color:var(--gold-300);">${esc(item.cat)}</span>
+                    <p style="margin:6px 0 0; font-size:12.5px; line-height:1.5; max-height:76px; overflow:hidden; white-space:pre-line;">${esc(item.desc)}</p>
+                   </div>`
+            }
+            <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <h3 class="quick-title">${esc(item.title)}</h3>
+              <span class="badge-gold">${esc(item.cat)}</span>
+            </div>
+            <div class="quick-sub">${esc(item.name)}</div>
+          </div>
+          <div class="msg-foot">
+            <span style="color:var(--text-muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:170px;">${esc(item.desc)}</span>
+            <button type="button" onclick="toggleGalLike(${item.id})" class="like-btn ${item.liked ? 'is-liked' : ''}">
+              ${item.liked ? '💚' : '🤍'} ${item.likes}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ==================== مسابقة العز ==================== */
+    const quizItems = [
+      {
+        q: 'كيف نعبر عن شكرنا واعتزازنا بجنود وطننا البواسل؟',
+        choices: ['بالدعاء لهم وتقدير تضحياتهم وحماية حدود الوطن', 'بعدم الاهتمام بجهودهم', 'بتجاهل المناسبات الوطنية'],
+        correct: 0
+      },
+      {
+        q: 'ما واجبنا تجاه علم المملكة العربية السعودية؟',
+        choices: ['تركه دون عناية', 'رفعه باعتزاز والحفاظ عليه لأنه يحمل كلمة التوحيد', 'الكتابة عليه'],
+        correct: 1
+      },
+      {
+        q: 'كيف تشارك الطالبة في خدمة وطنها داخل المدرسة؟',
+        choices: ['بإهمال واجباتها', 'بالاجتهاد في العلم والمحافظة على مرافق المدرسة', 'بإثارة الفوضى'],
+        correct: 1
+      }
+    ];
+
+    let qStep = 0;
+    let qPicked = [null, null, null];
+    let qFinished = false;
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      if (qFinished) {
+        const score = quizItems.reduce((acc, item, i) => acc + (qPicked[i] === item.correct ? 1 : 0), 0);
+        box.innerHTML = `
+          <div style="text-align:center; padding:8px;">
+            <span class="empty-icon">🏆</span>
+            <div class="welcome-eyebrow">نتيجة المسابقة</div>
+            <h3 class="sec-title" style="margin-top:4px;">${score} من ${quizItems.length}</h3>
+            <p class="empty-text">أحسنتِ! يمكنكِ الآن كتابة اسمك وإصدار وسام الاعتزاز.</p>
+            <div class="hero-actions" style="justify-content:center; border:none;">
+              <button type="button" onclick="goToCertificateFromQuiz(${score})" class="btn-primary">🏅 إصدار وسام الاعتزاز</button>
+              <button type="button" onclick="resetQuiz()" class="btn-outline">إعادة المحاولة</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizItems[qStep];
+      const letters = ['أ', 'ب', 'ج'];
+      box.innerHTML = `
+        <div class="quiz-top">
+          <span class="badge-green">السؤال ${qStep + 1} من ${quizItems.length}</span>
+          <span class="badge-gold">مبادرة يامال العز</span>
+        </div>
+        <h3 class="quiz-q">${esc(item.q)}</h3>
+        <div class="quiz-options">
+          ${item.choices.map((ch, idx) => `
+            <button type="button" onclick="chooseQuiz(${idx})" class="quiz-opt ${qPicked[qStep] === idx ? 'is-selected' : ''}">
+              <span class="quiz-letter">${letters[idx]}</span>
+              <span>${esc(ch)}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-nav">
+          <button type="button" onclick="prevQuiz()" ${qStep === 0 ? 'disabled style="opacity:0.45;"' : ''} class="btn-outline">← السابق</button>
+          ${
+            qStep < quizItems.length - 1
+              ? `<button type="button" onclick="nextQuiz()" class="btn-emerald">التالي →</button>`
+              : `<button type="button" onclick="finishQuiz()" class="btn-primary">إنهاء وعرض النتيجة ✓</button>`
+          }
+        </div>
+      `;
+    }
+
+    function chooseQuiz(idx) {
+      qPicked[qStep] = idx;
+      renderQuiz();
+    }
+
+    function nextQuiz() {
+      if (qPicked[qStep] === null) {
+        notify('يرجى اختيار إجابة أولاً');
+        return;
+      }
+      qStep++;
+      renderQuiz();
+    }
+
+    function prevQuiz() {
+      if (qStep > 0) {
+        qStep--;
+        renderQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      if (qPicked.some(v => v === null)) {
+        notify('يرجى الإجابة عن جميع الأسئلة الثلاثة');
+        return;
+      }
+      qFinished = true;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      qStep = 0;
+      qPicked = [null, null, null];
+      qFinished = false;
+      renderQuiz();
+    }
+
+    function goToCertificateFromQuiz(score) {
+      document.getElementById('cert-custom-note').value =
+        `تقديراً لمشاركتها الفاعلة في مبادرة «يامال العز» واجتيازها مسابقة العز بنتيجة (${score} من ${quizItems.length}) اعتزازاً بجنودنا البواسل.`;
+      renderCertificate();
+      switchTab('certificate');
+    }
+
+    /* ==================== وسام الاعتزاز ==================== */
+    function renderCertificate() {
+      const nameVal = document.getElementById('cert-student-name').value.trim();
+      const groupVal = document.getElementById('cert-student-group').value.trim();
+      const noteVal = document.getElementById('cert-custom-note').value.trim();
+
+      document.getElementById('cert-preview-name').textContent = nameVal || 'اسم الطالبة';
+      document.getElementById('cert-preview-group').textContent = groupVal || 'الابتدائية الثالثة عشر — إدارة التعليم بتبوك';
+      document.getElementById('cert-preview-note').textContent =
+        noteVal || 'تقديراً لمشاركتها الفاعلة في مبادرة «يامال العز» وتعبيرها الصادق عن حب الوطن والاعتزاز بجنودنا البواسل.';
+    }
+
+    function exportCertificatePng() {
+      const nameVal = document.getElementById('cert-student-name').value.trim();
+      if (!nameVal) {
+        notify('اكتبي اسمك أولاً في خانة الاسم');
+        document.getElementById('cert-student-name').focus();
+        return;
+      }
+
+      const groupVal = document.getElementById('cert-student-group').value.trim() || 'الابتدائية الثالثة عشر — إدارة التعليم بتبوك';
+      const noteVal = document.getElementById('cert-custom-note').value.trim();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1200, 800);
+      grad.addColorStop(0, '#042e1b');
+      grad.addColorStop(0.5, '#074428');
+      grad.addColorStop(1, '#0a5c36');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 800);
+
+      ctx.strokeStyle = '#c8a04a';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(24, 24, 1152, 752);
+
+      ctx.strokeStyle = 'rgba(229, 198, 123, 0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(48, 48, 1104, 704);
+
+      ctx.textAlign = 'center';
+      ctx.direction = 'rtl';
+
+      ctx.fillStyle = '#e5c67b';
+      ctx.font = 'bold 25px Cairo, Tajawal, sans-serif';
+      ctx.fillText('الابتدائية الثالثة عشر — إدارة التعليم بتبوك', 600, 118);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 58px Cairo, Tajawal, sans-serif';
+      ctx.fillText('وسام الاعتزاز', 600, 200);
+
+      ctx.fillStyle = '#e5c67b';
+      ctx.font = 'bold 25px Tajawal, sans-serif';
+      ctx.fillText('مبادرة يامال العز', 600, 248);
+
+      ctx.fillStyle = '#e6f4ec';
+      ctx.font = '24px Tajawal, sans-serif';
+      ctx.fillText('تُمنح هذه الشهادة بكل فخر واعتزاز إلى', 600, 304);
+
+      ctx.fillStyle = '#e5c67b';
+      ctx.font = '900 50px Cairo, Tajawal, sans-serif';
+      ctx.fillText(nameVal, 600, 378);
+
+      ctx.beginPath();
+      ctx.moveTo(350, 402);
+      ctx.lineTo(850, 402);
+      ctx.strokeStyle = '#c8a04a';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#e6f4ec';
+      ctx.font = 'bold 23px Tajawal, sans-serif';
+      ctx.fillText(groupVal, 600, 445);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '23px Tajawal, sans-serif';
+      const words = noteVal.split(' ');
+      let line1 = '';
+      let line2 = '';
+      for (const w of words) {
+        if ((line1 + ' ' + w).trim().length <= 58) line1 = (line1 + ' ' + w).trim();
+        else line2 = (line2 + ' ' + w).trim();
+      }
+      ctx.fillText(line1, 600, 505);
+      if (line2) ctx.fillText(line2, 600, 542);
+
+      ctx.beginPath();
+      ctx.moveTo(120, 600);
+      ctx.lineTo(1080, 600);
+      ctx.strokeStyle = 'rgba(229, 198, 123, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#e5c67b';
+      ctx.font = 'bold 21px Tajawal, sans-serif';
+      ctx.fillText('إشراف', 880, 645);
+      ctx.fillText('مديرة المدرسة', 320, 645);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 26px Cairo, Tajawal, sans-serif';
+      ctx.fillText('أ. زينة الشهري', 880, 684);
+      ctx.fillText('أ. جواهر الزميلي', 320, 684);
+
+      ctx.fillStyle = '#e5c67b';
+      ctx.font = 'bold 22px Cairo, Tajawal, sans-serif';
+      ctx.fillText('الابتدائية الثالثة عشر — إدارة التعليم بتبوك', 600, 732);
+
+      const a = document.createElement('a');
+      a.download = `وسام-الاعتزاز-${nameVal.replace(/\s+/g, '-')}.png`;
+      a.href = canvas.toDataURL('image/png');
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      notify('تم حفظ صورة وسام الاعتزاز 🖼️');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTree();
+      renderMessages();
+      renderGallery();
+      renderQuiz();
+      renderCertificate();
+      watch('yamal_tree', rows => { leaves = rows.map(x => ({...x, role:x.role || 'طالبة'})); if (!leaves.some(x => x.id === selectedLeafId)) selectedLeafId = leaves[0]?.id ?? null; renderTree(); });
+      watch('yamal_soldiers', rows => { messages = rows.map(x => withLikes({...x, name:x.name || x.sender || '', body:x.body || x.msg || '', role:x.role || 'مشاركة عامة'})); renderMessages(); });
+      watch('yamal_gallery', rows => { gallery = rows.map(x => withLikes({...x, cat:x.cat || x.type || 'مشاركة عامة', title:x.title || x.type || '', desc:x.desc || x.text || ''})); renderGallery(); });
+
+      ['modal-tree', 'modal-msg', 'modal-gal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', ev => {
+          if (ev.target.id === id) closeModal(id);
+        });
+      });
     });
-  }
-</script>
+  </script>
 </body>
 </html>
