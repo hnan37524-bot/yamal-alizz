@@ -1,1 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يامال العز — الابتدائية الثالثة عشر بتبوك</title>
+<style>
+  :root {
+    --primary: #14532d;
+    --primary-light: #166534;
+    --accent: #b45309;
+    --bg: #f6f8f6;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #4b5563;
+    --border: #d1d5db;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    padding: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    max-width: 960px;
+    margin: 0 auto 12px;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.16);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+  }
+  .brand-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+  .brand-title { font-size: 1.15rem; font-weight: 700; }
+  .brand-sub { font-size: 0.8rem; opacity: 0.9; }
+  .sync-pill {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    white-space: nowrap;
+  }
+  nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-bottom: 4px;
+  }
+  nav button {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  nav button.active {
+    background: #fff;
+    color: var(--primary);
+    font-weight: 700;
+  }
+  main {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 0 14px 40px;
+  }
+  .section { display: none; }
+  .section.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .hero {
+    background: linear-gradient(120deg, #ecfdf5, #fefce8);
+    border-color: #bbf7d0;
+  }
+  h1, h2, h3, h4 { color: var(--primary); margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+  .btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn.secondary { background: var(--accent); }
+  input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 6px 0 12px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .item-box {
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    margin-top: 10px;
+  }
+  .badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: var(--primary);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .medal {
+    border: 3px solid var(--accent);
+    background: #fffbeb;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .feedback {
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .feedback.err { color: #b91c1c; }
+  footer {
+    text-align: center;
+    padding: 18px 12px 30px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  @media print {
+    header, nav, .no-print, .btn, form, .meta { display: none !important; }
+    body { background: #fff; }
+    .medal { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-top">
+    <div class="header-brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 20V10M12 14c-4 0-6-2-6-6 4 0 6 2 6 6zm0-2c4 0 6-2 6-6-4 0-6 2-6 6z"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">حملة يامال العز</div>
+        <div class="brand-sub">الابتدائية الثالثة عشر — إدارة التعليم بتبوك</div>
+      </div>
+    </div>
+    <span id="syncStatus" class="sync-pill">جارٍ الاتصال...</span>
+  </div>
+  <nav id="tabs">
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="tree">شجرة العز</button>
+    <button data-tab="soldiers">من قلوبنا لجنودنا</button>
+    <button data-tab="gallery">معرض الإبداعات</button>
+    <button data-tab="quiz">المسابقة والوسام</button>
+  </nav>
+</header>
 
+<main>
+  <section id="home" class="section active">
+    <div class="card hero">
+      <span class="badge">الابتدائية الثالثة عشر • تبوك</span>
+      <h1>يامال العز.. نرددها، وجنودنا نحرسها</h1>
+      <p class="meta">منصة تفاعلية لاستقبال مشاركات طالباتنا ومنسوباتنا وأولياء الأمور بكل فخر واعتزاز.</p>
+      <p><strong>إشراف المعلمة:</strong> أ. زينة الشهري</p>
+      <p><strong>مديرة المدرسة:</strong> أ. جواهر الزميلي</p>
+      <button class="btn" type="button" onclick="openTab('tree')">ابدئي بإضافة ورقة في شجرة العز</button>
+    </div>
+  </section>
+
+  <section id="tree" class="section">
+    <div class="card">
+      <h2>شجرة العز</h2>
+      <p class="meta">أضيفي اسمك وكلمة اعتزاز لتنمو شجرة العز بمشاركات طالبات الابتدائية الثالثة عشر.</p>
+      <form id="treeForm">
+        <label for="treeName">الاسم</label>
+        <input type="text" id="treeName" placeholder="اكتبي الاسم هنا" required>
+        <label for="treeNote">كلمة العز</label>
+        <textarea id="treeNote" rows="2" placeholder="اكتبي كلمة قصيرة عن العز والوطن" required></textarea>
+        <button class="btn" type="submit">إضافة إلى الشجرة</button>
+        <div id="treeFeedback" class="feedback"></div>
+      </form>
+      <div id="treeList" class="grid"></div>
+      <div id="treeEmpty" class="empty">لا توجد مشاركات بعد — بانتظار أولى مشاركات الطالبات.</div>
+    </div>
+  </section>
+
+  <section id="soldiers" class="section">
+    <div class="card">
+      <h2>من قلوبنا لجنودنا</h2>
+      <p class="meta">رسائل شكر وتقدير لحماة الوطن.</p>
+      <form id="soldierForm">
+        <label for="soldierSender">الاسم أو الصفة</label>
+        <input type="text" id="soldierSender" placeholder="مثال: طالبة / ولية أمر" required>
+        <label for="soldierMsg">الرسالة</label>
+        <textarea id="soldierMsg" rows="2" placeholder="اكتبي رسالة شكر ودعاء لجنودنا" required></textarea>
+        <button class="btn" type="submit">إرسال الرسالة</button>
+        <div id="soldierFeedback" class="feedback"></div>
+      </form>
+      <div id="soldierList" class="grid"></div>
+      <div id="soldierEmpty" class="empty">لا توجد رسائل بعد — أضيفي أول رسالة الآن.</div>
+    </div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="card">
+      <h2>معرض الإبداعات الوطنية</h2>
+      <p class="meta">ساحة لتوثيق عبارات وأعمال الطالبات الوطنية.</p>
+      <form id="galleryForm">
+        <label for="galName">اسم المشاركة</label>
+        <input type="text" id="galName" placeholder="اكتبي الاسم" required>
+        <label for="galType">نوع المشاركة</label>
+        <select id="galType">
+          <option value="عبارة وطنية">عبارة وطنية</option>
+          <option value="خاطرة">خاطرة</option>
+          <option value="مشاركة فنية">مشاركة فنية</option>
+        </select>
+        <label for="galText">نص المشاركة</label>
+        <textarea id="galText" rows="2" placeholder="اكتبي مشاركتك الوطنية هنا" required></textarea>
+        <button class="btn" type="submit">إضافة للمعرض</button>
+        <div id="galleryFeedback" class="feedback"></div>
+      </form>
+      <div id="galleryList" class="grid"></div>
+      <div id="galleryEmpty" class="empty">لا توجد مشاركات في المعرض حالياً.</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>مسابقة العز ووسام الاعتزاز</h2>
+      <p class="meta">أجيبي عن السؤال ثم اكتبي اسمك لاستخراج وسام الاعتزاز وتسجيل مشاركتك.</p>
+      <form id="quizForm">
+        <label for="quizAnswer">السؤال: ما الذي يرمز إليه شعار حملة «يامال العز»؟</label>
+        <select id="quizAnswer">
+          <option value="الاعتزاز بالوطن والوفاء لحماته">الاعتزاز بالوطن والوفاء لحماته</option>
+          <option value="مشاركة عامة">مشاركة عامة</option>
+        </select>
+        <label for="medalName">اسم الطالبة أو المشاركة للوسام</label>
+        <input type="text" id="medalName" placeholder="اكتبي الاسم ليظهر على الوسام" required>
+        <button class="btn" type="submit">إصدار وسام الاعتزاز</button>
+        <div id="quizFeedback" class="feedback"></div>
+      </form>
+
+      <div id="medalBox" class="medal" style="display:none;">
+        <span class="badge">وسام الاعتزاز</span>
+        <h3 id="medalRecipient"></h3>
+        <p>تقديراً لمشاركتكِ في حملة <strong>يامال العز</strong> — الابتدائية الثالثة عشر بتبوك</p>
+        <p class="meta">إشراف المعلمة: أ. زينة الشهري • مديرة المدرسة: أ. جواهر الزميلي</p>
+        <button class="btn secondary no-print" type="button" onclick="window.print()">طباعة الوسام</button>
+      </div>
+
+      <h3 style="margin-top:22px;">سجل المشاركات في المسابقة</h3>
+      <div id="quizList" class="grid"></div>
+      <div id="quizEmpty" class="empty">لا توجد مشاركات مسجلة في المسابقة بعد.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  حملة يامال العز — الابتدائية الثالثة عشر (إدارة التعليم بتبوك) • أ. زينة الشهري & أ. جواهر الزميلي
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    onSnapshot,
+    query,
+    orderBy,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+  // استبدلي بيانات الإعداد التالية ببيانات مشروع Firebase الخاص بك من لوحة Firebase Console
+  const firebaseConfig = {
+    apiKey: "AIzaSyDSTXBNyu40Jc64Dyqoqp6GDNR-rAI25Lc",
+    authDomain: "yamal-alizz-105fa.firebaseapp.com",
+    projectId: "yamal-alizz-105fa",
+    storageBucket: "yamal-alizz-105fa.firebasestorage.app",
+    messagingSenderId: "455549703860",
+    appId: "1:455549703860:web:9955a1650d66cba79969e1"
+  };
+
+  const tabs = document.querySelectorAll('#tabs button');
+  const sections = document.querySelectorAll('.section');
+  window.openTab = function(id) {
+    tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    sections.forEach(s => s.classList.toggle('active', s.id === id));
+  };
+  tabs.forEach(btn => btn.addEventListener('click', () => window.openTab(btn.dataset.tab)));
+
+  const syncEl = document.getElementById('syncStatus');
+  const isConfigured = !Object.values(firebaseConfig).some(v => !v || String(v).startsWith("ضع_هنا_"));
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function renderList(listId, emptyId, items, formatter) {
+    const listEl = document.getElementById(listId);
+    const emptyEl = document.getElementById(emptyId);
+    listEl.innerHTML = items.map(formatter).join('');
+    emptyEl.style.display = items.length ? 'none' : 'block';
+  }
+
+  function setFeedback(id, msg, isErr = false) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('err', isErr);
+  }
+
+  if (!isConfigured) {
+    syncEl.textContent = "بانتظار ربط Firebase";
+    document.querySelectorAll("form").forEach(form => { form.addEventListener("submit", e => e.preventDefault()); form.querySelector("button[type=submit]").disabled = true; });
+    const errMsg = "يلزم تعبئة بيانات مشروع Firebase داخل الكود (firebaseConfig) لتظهر المشاركات على جميع الأجهزة.";
+    ['treeFeedback', 'soldierFeedback', 'galleryFeedback', 'quizFeedback'].forEach(id => setFeedback(id, errMsg, true));
+  } else {
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    syncEl.textContent = "جارٍ التحقق من الاتصال...";
+    const connected = new Set();
+
+    function subscribeSection(colName, listId, emptyId, formatter) {
+      const q = query(collection(db, colName), orderBy('createdAt', 'desc'));
+      onSnapshot(q, { includeMetadataChanges: true }, (snapshot) => {
+        if (!snapshot.metadata.fromCache) { connected.add(colName); if (connected.size === 4) syncEl.textContent = "متصل ومباشر"; }
+        const docs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderList(listId, emptyId, docs, formatter);
+      }, () => {
+        connected.delete(colName);
+        syncEl.textContent = "تحقق من الصلاحيات";
+      });
+    }
+
+    subscribeSection('yamal_tree', 'treeList', 'treeEmpty', x =>
+      `<div class="item-box"><span class="badge">ورقة عز</span><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.note)}</p></div>`
+    );
+
+    subscribeSection('yamal_soldiers', 'soldierList', 'soldierEmpty', x =>
+      `<div class="item-box"><span class="badge">${escapeHtml(x.sender)}</span><p>${escapeHtml(x.msg)}</p></div>`
+    );
+
+    subscribeSection('yamal_gallery', 'galleryList', 'galleryEmpty', x =>
+      `<div class="item-box"><span class="badge">${escapeHtml(x.type)}</span><h4>${escapeHtml(x.name)}</h4><p>${escapeHtml(x.text)}</p></div>`
+    );
+
+    subscribeSection('yamal_quiz', 'quizList', 'quizEmpty', x =>
+      `<div class="item-box"><span class="badge">وسام الاعتزاز</span><h4>${escapeHtml(x.name)}</h4><p>الإجابة: ${escapeHtml(x.answer)}</p></div>`
+    );
+
+    async function saveEntry(colName, payload, formEl, feedbackId, successText) {
+      const btn = formEl.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      setFeedback(feedbackId, "جارٍ الحفظ ومشاركة النتيجة...");
+      try {
+        await addDoc(collection(db, colName), {
+          ...payload,
+          createdAt: serverTimestamp()
+        });
+        formEl.reset();
+        setFeedback(feedbackId, successText, false);
+        return true;
+      } catch (err) {
+        setFeedback(feedbackId, "تعذر الحفظ؛ تحققي من إعدادات قاعدة بيانات Firestore.", true);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    document.getElementById('treeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      saveEntry('yamal_tree', {
+        name: document.getElementById('treeName').value.trim(),
+        note: document.getElementById('treeNote').value.trim()
+      }, e.target, 'treeFeedback', "تمت إضافة الورقة إلى شجرة العز وستظهر لجميع الأجهزة.");
+    });
+
+    document.getElementById('soldierForm').addEventListener('submit', e => {
+      e.preventDefault();
+      saveEntry('yamal_soldiers', {
+        sender: document.getElementById('soldierSender').value.trim(),
+        msg: document.getElementById('soldierMsg').value.trim()
+      }, e.target, 'soldierFeedback', "تم إرسال رسالتك إلى ركن جنودنا بنجاح.");
+    });
+
+    document.getElementById('galleryForm').addEventListener('submit', e => {
+      e.preventDefault();
+      saveEntry('yamal_gallery', {
+        name: document.getElementById('galName').value.trim(),
+        type: document.getElementById('galType').value,
+        text: document.getElementById('galText').value.trim()
+      }, e.target, 'galleryFeedback', "تمت إضافة المشاركة إلى معرض الإبداعات الوطنية.");
+    });
+
+    document.getElementById('quizForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const name = document.getElementById('medalName').value.trim();
+      const answer = document.getElementById('quizAnswer').value;
+      if (await saveEntry('yamal_quiz', { name, answer }, e.target, 'quizFeedback', "تم إصدار وسام الاعتزاز وتسجيل المشاركة.")) {
+        document.getElementById('medalRecipient').textContent = name;
+        document.getElementById('medalBox').style.display = 'block';
+      }
+    });
+  }
+</script>
+</body>
+</html>
